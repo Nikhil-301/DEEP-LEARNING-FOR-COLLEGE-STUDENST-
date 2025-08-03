@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Learning Learning Path</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0d1117; color: #e0e0e0; }
+        .toc-link { transition: all 0.2s ease-in-out; }
+        .toc-link:hover { transform: translateX(8px) scale(1.02); color: #818cf8; }
+        .toc-link.active { border-left: 4px solid #6366f1; padding-left: 1.25rem; color: #c7d2fe; font-weight: 700; background-color: rgba(99, 102, 241, 0.1); }
+        .content-section { padding-top: 6rem; margin-top: -6rem; }
+        .mobile-menu-btn { display: none; }
+        @media (max-width: 1024px) {
+            .mobile-menu-btn { display: flex; }
+            .toc-container { position: fixed; top: 0; left: -100%; height: 100%; z-index: 50; transition: left 0.3s ease-in-out; }
+            .toc-container.active { left: 0; }
+            .content-area { margin-left: 0 !important; }
+        }
+    </style>
+    <script>
+        // MathJax configuration
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-gray-800 shadow-xl fixed w-full z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#top" class="text-3xl font-extrabold text-white">
+                <i class="fas fa-brain text-indigo-400 mr-2 animate-pulse"></i> Deep Learning Path
+            </a>
+            <button id="mobile-menu-btn" class="text-white text-2xl lg:hidden focus:outline-none mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Table of Contents -->
+            <div id="toc-container" class="lg:w-1/4 bg-gray-900 lg:bg-transparent shadow-xl lg:shadow-none p-6 rounded-xl lg:sticky lg:top-24">
+                <nav class="flex flex-col gap-2 text-white">
+                    <h3 class="text-2xl font-bold text-indigo-400 mb-4">Course Modules</h3>
+                    <a href="#module1" class="toc-link block px-4 py-3 rounded-xl">Module 1: Foundations</a>
+                    <a href="#module2" class="toc-link block px-4 py-3 rounded-xl">Module 2: Core Mechanics</a>
+                    <a href="#module3" class="toc-link block px-4 py-3 rounded-xl">Module 3: Optimizers</a>
+                    <a href="#module4" class="toc-link block px-4 py-3 rounded-xl">Module 4: ANNs in Action</a>
+                    <a href="#module5" class="toc-link block px-4 py-3 rounded-xl">Module 5: CNNs - Computer Vision</a>
+                    <a href="#module6" class="toc-link block px-4 py-3 rounded-xl">Module 6: Advanced Topics</a>
+                </nav>
+            </div>
+
+            <!-- Main Content Area -->
+            <div id="content-area" class="lg:w-3/4 text-lg space-y-12">
+                <div id="module1" class="content-section p-8 bg-slate-800 rounded-xl shadow-2xl">
+                    <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2 flex items-center gap-4"><i class="fas fa-cubes text-yellow-400"></i> Module 1: The Foundations of Deep Learning</h2>
+                    <p class="text-gray-300">This module lays the groundwork for understanding deep learning by defining its place within the broader field of AI and introducing the foundational building block: the perceptron.</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">1. The AI, ML, DL, and Data Science Pyramid 🧠</h3>
+                    <p class="text-gray-300">Think of these concepts as a series of nested fields, with each one building on the last. </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Artificial Intelligence (AI)</strong>: The big picture. It’s about creating machines that can perform tasks that would normally require human intelligence.</li>
+                        <li><strong>Machine Learning (ML)</strong>: A subset of AI. It gives computers the ability to learn from data without being explicitly programmed. ML models are tools to analyze data and make predictions.</li>
+                        <li><strong>Deep Learning (DL)</strong>: A specialized subset of ML. It's a powerful approach that uses multilayered neural networks to mimic the human brain.</li>
+                        <li><strong>Data Science (DS)</strong>: An interdisciplinary field that uses all of the above to extract knowledge and insights from data to solve business problems.</li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">2. The Perceptron: The Foundation 🧱</h3>
+                    <p class="text-gray-300">The perceptron is the simplest form of an artificial neuron, and it's the fundamental unit of every neural network. </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Input Layer ($x_1, x_2, \dots$):</strong> Receives raw data.</li>
+                        <li><strong>Hidden Layers:</strong> These are where the magic happens! They process the input and can have many layers (deep).</li>
+                        <li><strong>Output Layer:</strong> Produces the final prediction.</li>
+                    </ul>
+                    <p class="text-gray-300">Inside a single neuron, a simple but powerful process happens:
+                        <br>
+                        1.  <strong>Weighted Sum:</strong> Each input is multiplied by a corresponding <strong>weight</strong> ($w_i$). The weights determine the importance of each input.
+                        2.  <strong>Bias ($b$):</strong> A constant value is added to the sum. The bias allows the neuron to activate even if all inputs are zero.
+                        3.  <strong>Activation Function:</strong> The final sum ($W^T X + b$) is passed through an activation function, which decides whether the neuron should "fire."</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">3. The Training Loop: Learn from Mistakes 🔁</h3>
+                    <p class="text-gray-300">This is the core of how deep learning models learn, just like a human brain. It's a continuous cycle of making a prediction, checking for errors, and correcting the model.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Forward Propagation:</strong> Data flows forward from the input layer to the output layer to generate a prediction.</li>
+                        <li><strong>Loss Function:</strong> Compares the model's prediction with the actual correct value and calculates a "loss" score. This score tells us how wrong the model was. The goal is to make this score as small as possible.</li>
+                        <li><strong>Backward Propagation:</strong> The loss is propagated backward through the network. This process calculates how much each weight and bias contributed to the error.</li>
+                        <li><strong>Optimizer:</strong> This algorithm uses the information from backpropagation to adjust the weights and biases, aiming to reduce the loss in the next round.</li>
+                    </ul>
+                </div>
+                <hr class="border-gray-700">
+
+                <div id="module2" class="content-section p-8 bg-slate-800 rounded-xl shadow-2xl">
+                    <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2 flex items-center gap-4"><i class="fas fa-cogs text-yellow-400"></i> Module 2: The Core Mechanics of Learning</h2>
+                    <p class="text-gray-300">Here, we dive into the nitty-gritty details of how the training process works, from the formulas that update weights to the functions that give our networks power.</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">1. The Weight Updation Formula 📝</h3>
+                    <p class="text-gray-300">The weight update formula is at the heart of backpropagation and is what allows the network to learn. It uses the concept of <strong>Gradient Descent</strong> to find the optimal weights that minimize the loss. </p>
+                    <p class="text-gray-300">$$ W_{\text{new}} = W_{\text{old}} - \alpha \cdot \frac{\partial L}{\partial W_{\text{old}}} $$</p>
+                    <p class="text-gray-300">The term $\frac{\partial L}{\partial W_{\text{old}}}$ is the **derivative** of the loss function with respect to the weight. It tells us the slope of the loss curve, guiding us in which direction and how far to adjust the weight to reach the lowest point (the global minimum).</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">2. The Vanishing Gradient Problem 📉</h3>
+                    <p class="text-gray-300">This is a major challenge in training deep networks, especially with certain activation functions. When the derivative values are very small (e.g., between 0 and 0.25 for Sigmoid), they get multiplied together repeatedly through many layers via the **Chain Rule**. This multiplication causes the gradients to shrink exponentially, becoming virtually zero for the initial layers. As a result, those layers stop learning, and the network can't train effectively.</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">3. Activation Functions: The Switch 💡</h3>
+                    <p class="text-gray-300">Activation functions are crucial because they introduce non-linearity, allowing the network to learn complex patterns that a simple linear model couldn't. </p>
+                    <ul class="list-disc list-inside space-y-4 text-gray-300 ml-4 mt-4">
+                        <li>
+                            <strong>Sigmoid:</strong> Outputs values between 0 and 1. Great for the output layer of binary classification, but prone to the vanishing gradient problem.
+                            <br>
+                            <em>Formula:</em> $$ \sigma(x) = \frac{1}{1 + e^{-x}} $$
+                        </li>
+                        <li>
+                            <strong>Tanh:</strong> Outputs values between -1 and 1. It's "zero-centered," which can help with optimization, but still suffers from vanishing gradients in very deep networks.
+                            <br>
+                            <em>Formula:</em> $$ \tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}} $$
+                        </li>
+                        <li>
+                            <strong>ReLU (Rectified Linear Unit):</strong> The most popular choice for hidden layers. It's computationally simple and solves the vanishing gradient problem for positive inputs.
+                            <br>
+                            <em>Formula:</em> $$ ReLU(x) = \max(0, x) $$
+                            <br>
+                            <strong>Disadvantage:</strong> The "dying ReLU" problem, where neurons can become inactive if their input is always negative.
+                        </li>
+                        <li>
+                            <strong>Leaky ReLU:</strong> A variation of ReLU that solves the dying ReLU problem by giving a small, non-zero slope to negative inputs.
+                            <br>
+                            <em>Formula:</em> $$ LeakyReLU(x) = \max(0.01x, x) $$
+                        </li>
+                        <li>
+                            <strong>Softmax:</strong> Used in the output layer for multi-class classification. It converts the output scores into a probability distribution where the sum of all class probabilities is 1.
+                        </li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">4. Loss Functions: The Error Meter 🎯</h3>
+                    <p class="text-gray-300">A loss function quantifies the error of your model. Choosing the right one is critical for training.</p>
+                    <ul class="list-disc list-inside space-y-4 text-gray-300 ml-4 mt-4">
+                        <li>
+                            <strong>Mean Squared Error (MSE):</strong> For **regression**. It squares the difference between the actual and predicted values. It is very sensitive to outliers.
+                            <br>
+                            <em>Formula:</em> $$ MSE = \frac{1}{2n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 $$
+                        </li>
+                        <li>
+                            <strong>Mean Absolute Error (MAE):</strong> For **regression**. Takes the absolute difference. It is more robust to outliers than MSE.
+                            <br>
+                            <em>Formula:</em> $$ MAE = \frac{1}{2n} \sum_{i=1}^{n} |y_i - \hat{y}_i| $$
+                        </li>
+                        <li>
+                            <strong>Binary Cross-Entropy:</strong> For **binary classification**. Used in combination with a Sigmoid output.
+                            <br>
+                            <em>Formula:</em> $$ BCE = -(y \log(\hat{y}) + (1-y) \log(1-\hat{y})) $$
+                        </li>
+                        <li>
+                            <strong>Categorical Cross-Entropy:</strong> For **multi-class classification**. Used in combination with a Softmax output and requires **one-hot encoded** labels.
+                        </li>
+                    </ul>
+                </div>
+                <hr class="border-gray-700">
+
+                <div id="module3" class="content-section p-8 bg-slate-800 rounded-xl shadow-2xl">
+                    <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2 flex items-center gap-4"><i class="fas fa-rocket text-yellow-400"></i> Module 3: Optimizers - Guiding the Learning Process</h2>
+                    <p class="text-gray-300">Optimizers are the algorithms that fine-tune the weights and biases during backpropagation. They are the engine of the training process.</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">1. Types of Gradient Descent 🏃</h3>
+                    <ul class="list-disc list-inside space-y-4 text-gray-300 ml-4 mt-4">
+                        <li>
+                            <strong>Batch Gradient Descent:</strong> Updates weights after processing the **entire dataset**.
+                            <br>
+                            <em>Pros:</em> Stable convergence. <em>Cons:</em> Slow and memory-intensive for large datasets.
+                        </li>
+                        <li>
+                            <strong>Stochastic Gradient Descent (SGD):</strong> Updates weights after each **single data point**.
+                            <br>
+                            <em>Pros:</em> Fast updates, less memory. <em>Cons:</em> Very noisy, can overshoot the minimum.
+                        </li>
+                        <li>
+                            <strong>Mini-Batch SGD:</strong> Updates weights after a small **batch** of data (e.g., 32, 64). This is the most common approach as it balances speed and stability.
+                        </li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">2. Advanced Optimizers: The Smart Trainers 🧠</h3>
+                    <p class="text-gray-300">These optimizers build on the core ideas of gradient descent to train models even more efficiently.</p>
+                    <ul class="list-disc list-inside space-y-4 text-gray-300 ml-4 mt-4">
+                        <li>
+                            <strong>SGD with Momentum:</strong> Smooths out the noisy updates of SGD by adding a "velocity" term based on a moving average of past gradients. This helps the optimizer converge faster and avoid local minima.
+                        </li>
+                        <li>
+                            <strong>AdaGrad (Adaptive Gradient):</strong> Adapts the learning rate for each parameter. Parameters with large gradients get a smaller learning rate, while those with small gradients get a larger one. This is great for sparse data.
+                            <br>
+                            <em>Problem:</em> The learning rate can become infinitesimally small over time, stopping the learning process too early.
+                        </li>
+                        <li>
+                            <strong>RMSProp (Root Mean Square Propagation):</strong> Solves AdaGrad's learning rate issue by using an exponential weighted average of squared gradients instead of a cumulative sum.
+                        </li>
+                        <li>
+                            <strong>Adam (Adaptive Moment Estimation):</strong> The king of optimizers! 👑 It combines the best of both worlds:
+                            <br>
+                            - It uses **momentum** to smooth out updates.
+                            - It uses the adaptive learning rate idea of **RMSProp**.
+                            <br>
+                            Adam is the most widely used and recommended optimizer for most deep learning tasks.
+                        </li>
+                    </ul>
+                </div>
+                <hr class="border-gray-700">
+
+                <div id="module4" class="content-section p-8 bg-slate-800 rounded-xl shadow-2xl">
+                    <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2 flex items-center gap-4"><i class="fas fa-chart-line text-yellow-400"></i> Module 4: ANNs in Action</h2>
+                    <p class="text-gray-300">Let's put theory into practice by building a complete Artificial Neural Network using TensorFlow and Keras to solve a binary classification problem.</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">1. Data Preprocessing 🧹</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Handle Categorical Features:</strong> Use <code>pandas.get_dummies()</code> to convert text categories (e.g., 'France', 'Germany') into numerical one-hot encoded vectors.</li>
+                        <li><strong>Train-Test Split:</strong> Divide your data into training and test sets to evaluate your model on unseen data.</li>
+                        <li><strong>Feature Scaling:</strong> Use <code>StandardScaler</code> to normalize the numerical data. This is crucial for ANNs to ensure faster convergence.</li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">2. Building the ANN with Keras 🛠️</h3>
+                    <p class="text-gray-300">We'll use Keras's <code>Sequential</code> API to build a simple stack of layers.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Initialize:</strong> <code>model = Sequential()</code></li>
+                        <li><strong>Add Layers:</strong> Use <code>Dense</code> layers. The number of neurons (<code>units</code>) and the <code>activation</code> function are key hyperparameters.
+                            <br>
+                            - **Hidden Layers:** Use ReLU activation.
+                            - **Output Layer:** For binary classification, use a single neuron (<code>units=1</code>) with a Sigmoid activation function.
+                        </li>
+                        <li><strong>Add Dropout:</strong> A regularization technique to prevent overfitting.</li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">3. Training and Evaluation 🚀</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Compile:</strong> Configure the model with an optimizer (e.g., <code>'adam'</code>), a loss function (e.g., <code>'binary_crossentropy'</code>), and metrics (e.g., <code>'accuracy'</code>).</li>
+                        <li><strong>Fit:</strong> Train the model using the <code>fit()</code> method. You can specify the number of <code>epochs</code> and <code>batch_size</code>.</li>
+                        <li><strong>Early Stopping:</strong> A powerful callback to automatically stop training when the validation loss stops decreasing. This prevents overfitting and saves time.</li>
+                        <li><strong>Evaluate:</strong> Make predictions on the test set and use a <strong>Confusion Matrix</strong> and <strong>Accuracy Score</strong> to measure performance.</li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">4. Black Box vs. White Box Models 📦</h3>
+                    <p class="text-gray-300">Deep learning models like ANNs are considered <strong>Black Box Models</strong> because their internal decision-making process is hard to interpret. In contrast, simpler models like Decision Trees are <strong>White Box Models</strong> because their logic is transparent.</p>
+                </div>
+                <hr class="border-gray-700">
+
+                <div id="module5" class="content-section p-8 bg-slate-800 rounded-xl shadow-2xl">
+                    <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2 flex items-center gap-4"><i class="fas fa-camera-retro text-yellow-400"></i> Module 5: CNNs - The Power of Computer Vision</h2>
+                    <p class="text-gray-300">CNNs are a specialized and highly effective architecture for image processing tasks, mimicking the hierarchical way the human brain sees the world.</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">1. The CNN Pipeline 🎨</h3>
+                    <p class="text-gray-300">A CNN processes an image through a series of layers to extract features and then classify the image. </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Image Input:</strong> The raw image data (e.g., a 32x32 pixel RGB image has an input shape of 32x32x3).</li>
+                        <li><strong>Convolutional Layer:</strong> The core of a CNN. It extracts features like edges and textures using small matrices called <strong>filters</strong> or <strong>kernels</strong>. </br>
+                            - **Filters:** Small matrices (e.g., 3x3) that slide over the image. The values in these filters are learned during training.
+                            - **Stride:** How many pixels the filter moves with each step.
+                            - **Padding:** Adding extra pixels (e.g., zeros) to the border of the image to prevent information loss and control the output size.
+                        </li>
+                        <li><strong>Max Pooling Layer:</strong> A downsampling operation that reduces the size of the feature map, making the model more computationally efficient and robust to small shifts in the image.  It selects the maximum value from a small region.</li>
+                        <li><strong>Flattening Layer:</strong> After several convolutional and pooling layers, this layer converts the 2D feature maps into a single 1D vector, which can then be fed into a standard ANN.</li>
+                        <li><strong>Fully Connected Layers:</strong> Standard Dense layers that perform the final classification based on the extracted features.</li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">2. Building a CNN with Keras (CIFAR-10) 🖼️</h3>
+                    <p class="text-gray-300">We can implement a simple CNN for multi-class image classification using the CIFAR-10 dataset (10 classes of images). The process is similar to building an ANN, but we use specialized layers for images.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Data Preprocessing:</strong> Load the CIFAR-10 data and normalize the pixel values by dividing by 255.0.</li>
+                        <li><strong>Model Architecture:</strong> Create a <code>Sequential</code> model with a few <code>Conv2D</code> and <code>MaxPooling2D</code> layers, followed by a <code>Flatten</code> layer and then a few <code>Dense</code> layers for classification.
+                        </li>
+                        <li><strong>Compilation:</strong> Use the <code>'adam'</code> optimizer and <code>'SparseCategoricalCrossentropy'</code> loss function, as the labels are integer-encoded for a multi-class problem.</li>
+                        <li><strong>Training:</strong> Train the model using the <code>fit()</code> method, specifying the number of <code>epochs</code> and validation data.</li>
+                    </ul>
+                </div>
+                <hr class="border-gray-700">
+                <div id="module6" class="content-section p-8 bg-slate-800 rounded-xl shadow-2xl">
+                    <h2 class="text-4xl font-bold text-white mb-6 border-b-2 border-indigo-500 pb-2 flex items-center gap-4"><i class="fas fa-layer-group text-yellow-400"></i> Module 6: Advanced Deep Learning Concepts</h2>
+                    <p class="text-gray-300">Now that you have a solid foundation, let's explore some of the more advanced architectures and techniques used in modern deep learning.</p>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">1. Advanced CNN Architectures and Transfer Learning 🚀</h3>
+                    <p class="text-gray-300">To achieve state-of-the-art results on complex image tasks, researchers have developed incredibly deep and sophisticated CNNs. You don't have to build these from scratch—a key technique is <strong>Transfer Learning</strong>.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Famous Architectures:</strong> LeNet, AlexNet, VGG, ResNet, and Inception are some of the historical and modern architectures that have pushed the boundaries of computer vision.</li>
+                        <li><strong>Transfer Learning:</strong> The practice of taking a pre-trained model (e.g., ResNet trained on a massive dataset like ImageNet) and using its learned weights as a starting point for a new, related task. This saves immense amounts of time and computational power.</li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">2. Recurrent Neural Networks (RNNs) for Sequence Data 📝</h3>
+                    <p class="text-gray-300">While ANNs and CNNs are great for tabular and image data, they lack a memory of past inputs. <strong>Recurrent Neural Networks (RNNs)</strong> are specifically designed for sequential data like text, audio, and time series. </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>The Core Idea:</strong> An RNN has a "loop" that allows information to persist from one step of the sequence to the next. This gives it a form of short-term memory.</li>
+                        <li><strong>Natural Language Processing (NLP):</strong> RNNs are fundamental for NLP tasks such as language translation, text generation, and sentiment analysis.</li>
+                        <li><strong>Advanced RNNs:</strong> More advanced variants like **LSTMs (Long Short-Term Memory)** and **GRUs (Gated Recurrent Units)** were developed to solve the vanishing gradient problem in RNNs, allowing them to remember longer sequences.</li>
+                    </ul>
+
+                    <h3 class="text-3xl font-semibold text-indigo-300 mt-8 mb-4">3. Generative Models: Creating Data 🎨</h3>
+                    <p class="text-gray-300">Beyond classification and prediction, deep learning can also be used to generate new data that resembles the training data. </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 mt-4">
+                        <li><strong>Generative Adversarial Networks (GANs):</strong> A powerful class of models with a "generator" network that creates new data and a "discriminator" network that tries to tell if the data is real or fake. This adversarial process leads to incredibly realistic generated images.</li>
+                        <li><strong>Autoencoders:</strong> Networks designed to learn a compressed representation (encoding) of the input data and then reconstruct (decode) it. They are used for tasks like image denoising and dimensionality reduction.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-center py-6 text-gray-500 text-sm">
+        <p>&copy; 2024 Deep Learning Learning Path. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const tocContainer = document.getElementById('toc-container');
+            const contentArea = document.getElementById('content-area');
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', () => {
+                tocContainer.classList.toggle('active');
+                if (tocContainer.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Close mobile menu on link click
+            tocContainer.querySelectorAll('.toc-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (tocContainer.classList.contains('active')) {
+                        tocContainer.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                    window.location.hash = link.getAttribute('href');
+                });
+            });
+
+            // Highlight active TOC link on scroll
+            const sections = document.querySelectorAll('.content-section');
+            const tocLinks = document.querySelectorAll('.toc-link');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -70% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        tocLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
